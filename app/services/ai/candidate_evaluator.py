@@ -1,26 +1,18 @@
 from app.services.ai.gemini_service import generate_response
+from app.services.ai.response_parser import parse_ai_response
+from app.services.ai.prompt_builder import build_candidate_evaluation_prompt
 
 
 def evaluate_candidate(candidate_profile: dict):
+    """
+    Evaluates a candidate profile using Gemini AI.
+    """
 
-    prompt = f"""
-You are an expert technical recruiter.
+    # Build the prompt
+    prompt = build_candidate_evaluation_prompt(candidate_profile)
 
-Evaluate the following candidate profile.
+    # Generate AI response
+    response = generate_response(prompt)
 
-{candidate_profile}
-
-Return:
-
-1. Overall Score (0-100)
-2. Technical Strengths
-3. Weaknesses
-4. Missing Skills
-5. Project Evaluation
-6. GitHub Evaluation
-7. Resume Quality
-8. Hiring Recommendation
-9. Improvement Suggestions
-"""
-
-    return generate_response(prompt)
+    # Parse and return JSON response
+    return parse_ai_response(response)
