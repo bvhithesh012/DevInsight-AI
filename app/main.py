@@ -7,6 +7,7 @@ from app.api.github import router as github_router
 from app.core.config import settings
 from app.database.connection import engine
 from app.api.ai import router as ai_router
+from app.api.analysis import router as analysis_router
 
 app = FastAPI(
     title="DevInsight AI",
@@ -16,6 +17,7 @@ app.include_router(auth_router)
 app.include_router(resume_router)
 app.include_router(github_router)
 app.include_router(ai_router)
+app.include_router(analysis_router)
 
 @app.get("/")
 def root():

@@ -50,3 +50,27 @@ Return ONLY valid JSON.
   "recommendations": []
 }}
 """
+def build_skill_gap_prompt(candidate_profile: dict) -> str:
+    return f"""
+You are an experienced technical recruiter and career mentor.
+
+Analyze the candidate profile below and identify missing technical skills.
+
+Candidate Profile:
+{candidate_profile}
+
+Return ONLY valid JSON.
+
+Do NOT return markdown.
+Do NOT add explanations.
+
+Use this structure exactly:
+
+{{
+    "missing_skills": [],
+    "recommended_skills": [],
+    "learning_priority": [],
+    "estimated_learning_time": "",
+    "career_advice": ""
+}}
+"""
